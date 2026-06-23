@@ -2,7 +2,7 @@
 
 .header {
     background-color: $white;
-    box-shadow: $shadow-sm;
+    box-shadow: 0 2px 8px rgba($accent-color, 0.1);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -26,7 +26,7 @@
         &-text {
             font-size: $font-size-xl;
             font-weight: bold;
-            color: $primary-color;
+            color: $accent-color;
         }
     }
     
@@ -41,7 +41,7 @@
         &-line {
             width: 25px;
             height: 3px;
-            background-color: $text-color;
+            background-color: $accent-color;
             margin: 2px 0;
             transition: $transition-medium;
         }
@@ -85,12 +85,16 @@
                 transition: width $transition-medium;
             }
             
-            &:hover,
-            &.active {
+            &:hover {
                 color: $primary-color;
+            }
+            
+            &.active {
+                color: $accent-color;
                 
                 &::after {
                     width: 100%;
+                    background-color: $accent-color;
                 }
             }
         }

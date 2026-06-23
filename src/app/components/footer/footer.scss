@@ -1,7 +1,7 @@
 @use '../../../styles/variables' as *;
 
 .footer {
-    background-color: $primary-dark;
+    background-color: $accent-dark;
     color: $white;
     margin-top: $spacing-3xl;
     
@@ -21,11 +21,11 @@
     &__title {
         font-size: $font-size-lg;
         margin-bottom: $spacing-md;
-        color: $white;
+        color: $primary-light;
     }
     
     &__text {
-        color: rgba($white, 0.8);
+        color: rgba($white, 0.7);
         margin-bottom: $spacing-sm;
     }
     
@@ -38,12 +38,12 @@
     }
     
     &__link {
-        color: rgba($white, 0.8);
+        color: rgba($white, 0.7);
         text-decoration: none;
         transition: color $transition-fast;
         
         &:hover {
-            color: $white;
+            color: $primary-light;
         }
     }
     
@@ -54,7 +54,7 @@
     }
     
     &__copyright {
-        color: rgba($white, 0.6);
+        color: rgba($white, 0.5);
         font-size: $font-size-sm;
     }
     

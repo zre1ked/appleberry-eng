@@ -11,7 +11,9 @@ export class Blog implements OnInit {
   posts: any[] = [];
   isLoading = true;
   error = '';
-  expandedPosts: Set<number> = new Set();
+  
+  selectedPost: any = null;
+  selectedImageIndex = 0;
 
   constructor(private cdr: ChangeDetectorRef, private vkService: VkService) {}
 
@@ -23,11 +25,9 @@ export class Blog implements OnInit {
     this.isLoading = true;
     this.error = '';
     this.posts = [];
-    this.expandedPosts.clear();
     this.cdr.detectChanges();
     
     try {
-      // Получаем посты с хештегом #Блог (включая посты без хештегов)
       this.posts = await this.vkService.getPostsByHashtag('Блог');
     } catch (err) {
       this.error = 'Ошибка загрузки';
@@ -38,15 +38,30 @@ export class Blog implements OnInit {
     this.cdr.detectChanges();
   }
 
-  toggleExpand(postId: number) {
-    if (this.expandedPosts.has(postId)) {
-      this.expandedPosts.delete(postId);
-    } else {
-      this.expandedPosts.add(postId);
+  openPost(post: any) {
+    this.selectedPost = post;
+    this.selectedImageIndex = 0;
+    document.body.style.overflow = 'hidden';
+  }
+
+  closePost() {
+    this.selectedPost = null;
+    document.body.style.overflow = '';
+  }
+
+  nextImage() {
+    if (this.selectedPost?.images?.length) {
+      this.selectedImageIndex = (this.selectedImageIndex + 1) % this.selectedPost.images.length;
     }
   }
 
-  isExpanded(postId: number): boolean {
-    return this.expandedPosts.has(postId);
+  prevImage() {
+    if (this.selectedPost?.images?.length) {
+      this.selectedImageIndex = (this.selectedImageIndex - 1 + this.selectedPost.images.length) % this.selectedPost.images.length;
+    }
+  }
+
+  selectImage(index: number) {
+    this.selectedImageIndex = index;
   }
 }

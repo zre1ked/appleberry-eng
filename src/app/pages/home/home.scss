@@ -7,7 +7,7 @@
         display: flex;
         align-items: center;
         overflow: hidden;
-        background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+        background: $primary-color;
         
         &__background {
             position: absolute;
@@ -38,31 +38,30 @@
         &__title {
             font-size: $font-size-3xl;
             font-weight: bold;
-            margin-bottom: $spacing-lg;
+            margin-bottom: $spacing-md;
             line-height: 1.2;
         }
         
         &__subtitle {
-            font-size: $font-size-lg;
-            margin-bottom: $spacing-xl;
-            opacity: 0.9;
+            font-size: $font-size-xl;
+            margin-bottom: $spacing-lg;
+            opacity: 0.95;
         }
-        
-        &__button {
-            display: inline-block;
-            padding: $spacing-md $spacing-xl;
-            background-color: $white;
-            color: $primary-color;
-            text-decoration: none;
-            border-radius: $border-radius-md;
-            font-weight: 600;
-            transition: all $transition-medium;
-            text-align: center;
-            
-            &:hover {
-                transform: translateY(-2px);
-                box-shadow: $shadow-md;
-            }
+
+        &__quote {
+            font-size: $font-size-lg;
+            font-style: italic;
+            opacity: 0.9;
+            line-height: 1.6;
+            white-space: pre-line;
+            margin-bottom: $spacing-sm;
+        }
+
+        &__author {
+            color: rgba($white, 0.8);
+            font-style: italic;
+            font-size: $font-size-base;
+            margin-top: $spacing-sm;
         }
         
         &__image {
@@ -75,39 +74,44 @@
             width: 350px;
             height: 350px;
             border-radius: $border-radius-round;
-            border: 4px solid rgba($white, 0.3);
+            border: 4px solid rgba($white, 0.4);
             object-fit: cover;
         }
     }
     
     .welcome {
         padding: $spacing-3xl 0;
+        background-color: $secondary-color;
         
         &__container {
-            max-width: $container-max-width;
+            max-width: 800px;
             margin: 0 auto;
             padding: 0 $container-padding;
-            text-align: center;
         }
         
         &__title {
             font-size: $font-size-2xl;
-            color: $text-color;
-            margin-bottom: $spacing-lg;
+            color: $accent-color;
+            margin-bottom: $spacing-xl;
+            text-align: center;
         }
         
         &__text {
             font-size: $font-size-lg;
-            color: $text-light;
-            max-width: 800px;
-            margin: 0 auto;
+            color: $text-color;
+            line-height: 1.8;
+            
+            p {
+                margin-bottom: $spacing-lg;
+                text-align: justify;
+            }
         }
     }
 }
 
 @keyframes backgroundPulse {
     0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
+    50% { opacity: 0.8; }
 }
 
 .animate-fade-in {

@@ -11,7 +11,9 @@ export class Colleagues implements OnInit {
   posts: any[] = [];
   isLoading = true;
   error = '';
-  expandedPosts: Set<number> = new Set();
+  
+  selectedPost: any = null;
+  selectedImageIndex = 0;
 
   constructor(private cdr: ChangeDetectorRef, private vkService: VkService) {}
 
@@ -21,26 +23,45 @@ export class Colleagues implements OnInit {
 
   async loadPosts() {
     this.isLoading = true;
+    this.error = '';
     this.posts = [];
-    this.expandedPosts.clear();
     this.cdr.detectChanges();
     
     try {
       this.posts = await this.vkService.getPostsByHashtag('Коллегам');
     } catch (err) {
       this.error = 'Ошибка загрузки';
+      console.error(err);
     }
     
     this.isLoading = false;
     this.cdr.detectChanges();
   }
 
-  toggleExpand(postId: number) {
-    if (this.expandedPosts.has(postId)) this.expandedPosts.delete(postId);
-    else this.expandedPosts.add(postId);
+  openPost(post: any) {
+    this.selectedPost = post;
+    this.selectedImageIndex = 0;
+    document.body.style.overflow = 'hidden';
   }
 
-  isExpanded(postId: number): boolean {
-    return this.expandedPosts.has(postId);
+  closePost() {
+    this.selectedPost = null;
+    document.body.style.overflow = '';
+  }
+
+  nextImage() {
+    if (this.selectedPost?.images?.length) {
+      this.selectedImageIndex = (this.selectedImageIndex + 1) % this.selectedPost.images.length;
+    }
+  }
+
+  prevImage() {
+    if (this.selectedPost?.images?.length) {
+      this.selectedImageIndex = (this.selectedImageIndex - 1 + this.selectedPost.images.length) % this.selectedPost.images.length;
+    }
+  }
+
+  selectImage(index: number) {
+    this.selectedImageIndex = index;
   }
 }

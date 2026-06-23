@@ -1,13 +1,16 @@
-// Colors
-$primary-color: #0056b3;
-$primary-light: #e8f0fe;
-$primary-dark: #003d82;
-$secondary-color: #f5f5f5;
+// Colors - Новая цветовая гамма
+$primary-color: #5B9BD5;        // Голубой
+$primary-light: #E8F4FD;        // Светло-голубой
+$primary-dark: #3A7BBF;         // Тёмно-голубой
+$secondary-color: #FFF8F0;      // Молочный
+$accent-color: #5D4037;         // Тёмно-коричневый (шоколад)
+$accent-light: #8D6E63;         // Светло-коричневый
+$accent-dark: #3E2723;          // Очень тёмный коричневый
 $text-color: #333333;
 $text-light: #666666;
 $white: #ffffff;
 $black: #000000;
-$border-color: #e0e0e0;
+$border-color: #E8E0D5;         // Бежевый бордер
 
 // Typography
 $font-primary: 'Arial', sans-serif;
@@ -49,6 +52,6 @@ $transition-medium: 0.3s ease;
 $transition-slow: 0.5s ease;
 
 // Shadows
-$shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
-$shadow-md: 0 4px 8px rgba(0, 0, 0, 0.1);
-$shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.1);
+$shadow-sm: 0 2px 4px rgba(93, 64, 55, 0.1);
+$shadow-md: 0 4px 8px rgba(93, 64, 55, 0.15);
+$shadow-lg: 0 8px 16px rgba(93, 64, 55, 0.2);
