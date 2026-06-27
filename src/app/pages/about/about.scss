@@ -44,11 +44,41 @@
             color: $primary-color;
             margin-bottom: $spacing-md;
         }
-        
-        &__text {
-            font-size: $font-size-base;
-            color: $text-light;
-            line-height: 1.8;
+
+        &__quotes-inline {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing-sm;
+            margin-top: $spacing-md;
+        }
+
+        &__quote-inline {
+            background: $primary-light;
+            padding: $spacing-md $spacing-lg;
+            border-radius: $border-radius-md;
+            border-left: 4px solid $accent-color;
+            margin-bottom: $spacing-sm;
+            transition: all $transition-medium;
+
+            &:hover {
+                transform: translateX(4px);
+                box-shadow: $shadow-sm;
+            }
+
+            &-text {
+                font-size: 15px;
+                color: $accent-dark;
+                font-style: italic;
+                line-height: 1.7;
+                margin-bottom: $spacing-xs;
+            }
+
+            &-author {
+                font-size: 13px;
+                color: $primary-dark;
+                font-weight: 700;
+                text-align: right;
+            }
         }
         
         &__details {
@@ -137,52 +167,6 @@
                 color: $text-color;
                 font-size: 15px;
             }
-        }
-
-        &__quotes {
-            margin-bottom: $spacing-3xl;
-
-            &-title {
-                font-size: $font-size-xl;
-                color: $accent-color;
-                margin-bottom: $spacing-xl;
-                text-align: center;
-            }
-
-            &-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-                gap: $spacing-lg;
-            }
-        }
-
-        &__quote-card {
-            background: $white;
-            padding: $spacing-xl;
-            border-radius: $border-radius-md;
-            border-left: 4px solid $primary-color;
-            box-shadow: $shadow-sm;
-            transition: all $transition-medium;
-
-            &:hover {
-                box-shadow: $shadow-md;
-                transform: translateY(-2px);
-            }
-        }
-
-        &__quote-text {
-            font-size: 16px;
-            color: $text-color;
-            line-height: 1.7;
-            font-style: italic;
-            margin-bottom: $spacing-md;
-        }
-
-        &__quote-author {
-            font-size: 14px;
-            color: $accent-light;
-            font-weight: 600;
-            text-align: right;
         }
 
         &__achievements {
@@ -300,6 +284,13 @@
             &__image {
                 max-width: 300px;
                 margin: 0 auto;
+            }
+            &__quote-inline {
+                text-align: left;
+
+                &-author {
+                    text-align: right;
+                }
             }
             &__timeline-item {
                 flex-direction: column;

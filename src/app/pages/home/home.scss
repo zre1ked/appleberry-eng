@@ -18,7 +18,7 @@
         }
         
         &__item {
-            height: 50px;
+            height: 65px;
             width: auto;
             object-fit: contain;
         }
@@ -104,6 +104,7 @@
             font-weight: 600;
             transition: all $transition-medium;
             text-align: center;
+            cursor: pointer;
             
             &:hover {
                 transform: translateY(-2px);
@@ -139,7 +140,7 @@
     }
     
     .welcome {
-        padding: $spacing-3xl 0;
+        padding: $spacing-3xl 0 0 0;
         background-color: $secondary-color;
         
         &__container {
@@ -168,8 +169,8 @@
     }
 
     .media-essay {
-        padding: $spacing-3xl 0;
-        background-color: $white;
+        padding: $spacing-3xl 0 0 0;
+        background-color: $secondary-color;
         
         &__container {
             max-width: 900px;
@@ -243,6 +244,7 @@
             text-decoration: none;
             font-weight: 600;
             transition: all $transition-medium;
+            cursor: pointer;
             
             &:hover {
                 background-color: $primary-dark;
@@ -284,7 +286,7 @@
                 gap: $spacing-md;
             }
             &__item {
-                height: 35px;
+                height: 45px;
             }
         }
 
