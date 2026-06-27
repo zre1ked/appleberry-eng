@@ -18,7 +18,7 @@
         }
         
         &__item {
-            height: 65px;
+            height: 95px;
             width: auto;
             object-fit: contain;
         }
@@ -141,6 +141,7 @@
     
     .welcome {
         padding: $spacing-3xl 0 0 0;
+        margin: 0;
         background-color: $secondary-color;
         
         &__container {
@@ -170,6 +171,7 @@
 
     .media-essay {
         padding: $spacing-3xl 0 0 0;
+        margin: 0;
         background-color: $secondary-color;
         
         &__container {
@@ -205,6 +207,7 @@
 
     .help {
         padding: $spacing-3xl 0;
+        margin: 0;
         background-color: $secondary-color;
         
         &__container {
@@ -286,7 +289,7 @@
                 gap: $spacing-md;
             }
             &__item {
-                height: 45px;
+                height: 60px;
             }
         }
 
