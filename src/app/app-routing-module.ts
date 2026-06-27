@@ -8,6 +8,7 @@ import { Contacts } from './pages/contacts/contacts';
 import { Colleagues } from './pages/colleagues/colleagues';
 import { Parents } from './pages/parents/parents';
 import { Students } from './pages/students/students';
+import { Inclusive } from './pages/inclusive/inclusive';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -18,6 +19,7 @@ const routes: Routes = [
   { path: 'colleagues', component: Colleagues },
   { path: 'parents', component: Parents },
   { path: 'students', component: Students },
+  { path: 'inclusive', component: Inclusive },
   { path: 'contacts', component: Contacts },
   { path: '**', redirectTo: '/home' }
 ];
