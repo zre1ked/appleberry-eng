@@ -10,7 +10,13 @@
                 <div class="about__info">
                     <h2 class="about__subtitle">Ольга Литовченко</h2>
                     <p class="about__position">Учитель английского языка</p>
-                    <p class="about__text">Тут будет информация о преподавателе, его опыте и квалификации</p>
+                    
+                    <div class="about__quotes-inline">
+                        <div *ngFor="let quote of quotes" class="about__quote-inline">
+                            <p class="about__quote-inline-text">«{{ quote.text }}»</p>
+                            <p class="about__quote-inline-author">— {{ quote.author }}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
             
@@ -50,16 +56,6 @@
                 <div class="about__card">
                     <h3 class="about__card-title">Педагогическое кредо</h3>
                     <p class="about__card-text">«Английский — это не просто набор правил, а ключ к целому миру. Моя миссия — не просто дать знания, а вдохновить, снять языковой барьер и помочь каждому ученику обрести свой уверенный голос».</p>
-                </div>
-            </div>
-
-            <div class="about__quotes">
-                <h2 class="about__quotes-title">Цитаты</h2>
-                <div class="about__quotes-grid">
-                    <div *ngFor="let quote of quotes" class="about__quote-card">
-                        <p class="about__quote-text">«{{ quote.text }}»</p>
-                        <p class="about__quote-author">— {{ quote.author }}</p>
-                    </div>
                 </div>
             </div>
 

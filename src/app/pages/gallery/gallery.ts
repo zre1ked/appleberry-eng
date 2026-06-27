@@ -1,12 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { VkService } from '../../services/vk.service';
 
-interface GalleryImage {
-  id: number;
-  src: string;
-  alt: string;
-}
-
 @Component({
   selector: 'app-gallery',
   standalone: false,
